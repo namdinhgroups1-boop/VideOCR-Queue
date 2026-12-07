@@ -1,4 +1,5 @@
 # Compilation instructions
+# nuitka-project: --assume-yes-for-downloads
 # nuitka-project: --standalone
 # nuitka-project: --no-prefer-source-code
 # nuitka-project: --enable-plugin=tk-inter
