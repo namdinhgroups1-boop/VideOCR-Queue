@@ -1,0 +1,18 @@
+VideOCR 1.6.0 - ban sua hang cho keo tha (khong phai ban phat hanh chinh thuc)
+
+1. Mo video mau bang tab Video, chon ngon ngu OCR, vung phu de (crop) va cac tuy chon.
+2. Sang tab Queue (Hang cho), keo nhieu file hoac thu muc vao o keo tha hoac bang hang cho. Co the dung nut Them video de chon nhieu file.
+3. Tu dong chay hang cho duoc bat mac dinh; tat neu muon them het file roi bam Start Queue.
+4. Co the them file trong luc dang OCR. Moi video dung cai dat tai luc them, quet toan bo thoi luong. Vung crop dung toa do pixel hien tai, nen gom cac video cung do phan giai va vi tri phu de. Video co crop vuot khung bi bo qua va ghi log. Thu muc chi quet file video o cap truc tiep.
+5. File SRT dung thu muc dau ra theo cai dat hien tai, ten rieng, tranh trung file da co va file dang cho. Video trung dang cho bi bo qua. Job loi se chuyen sang job tiep theo. Hang cho nam trong RAM, khong tu khoi phuc khi tat app.
+6. Keo mot file vao tab Video van mo xem truoc nhu cu. Keo nhieu file vao vung xem truoc se them vao hang cho.
+
+BUILD WINDOWS (theo README goc): Python 3.9+, Visual Studio C++ Build Tools (Desktop development with C++), 7-Zip trong PATH, Tkinter, ket noi Internet.
+Mo terminal tai thu muc co build.py:
+  python -m pip install --upgrade pip
+  python -m pip install . --group all
+  python build.py --target cpu
+Tuy chon GPU: python build.py -h
+
+Kiem thu: python -m unittest discover -s tests -v
+Da kiem tra cu phap va 2 bai test mo phong logic; chua chay GUI Windows, OCR that hay build EXE. Can thu keo tha tren Windows truoc khi dung hang loat.
