@@ -1,0 +1,58 @@
+
+name: Dong goi VideOCR Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Chon phien ban dong goi'
+        required: true
+        default: 'cpu'
+        type: choice
+        options:
+          - cpu
+          - gpu-cuda11.8
+          - gpu-cuda12.9
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 360
+
+    steps:
+      - name: Tai ma nguon
+        uses: actions/checkout@v4
+
+      - name: Cai dat Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: 'x64'
+
+      - name: Thiet lap 7-Zip
+        shell: pwsh
+        run: |
+          "C:\Program Files\7-Zip" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Cai dat thu vien
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install . --group all
+
+      - name: Dong goi VideOCR
+        env:
+          NUITKA_ASSUME_YES_FOR_DOWNLOADS: "1"
+        run: |
+          python build.py --target ${{ inputs.target }}
+
+      - name: Luu phan mem da dong goi
+        uses: actions/upload-artifact@v4
+        with:
+          name: VideOCR-Queue-${{ inputs.target }}-Windows
+          path: Releases/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
